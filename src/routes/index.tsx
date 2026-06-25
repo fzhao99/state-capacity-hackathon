@@ -11,8 +11,8 @@ import { extractFields } from "../lib/extract-fields";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Binti — Adoption Application" },
-      { name: "description", content: "Voice-guided adoption application. Upload your documents and finish in your own words." },
+      { title: "NYS Office of Benefits — Adoption Benefits Application" },
+      { name: "description", content: "Voice-guided adoption benefits application from the NYS Office of Benefits. Upload your documents and finish in your own words." },
     ],
   }),
   component: App,
@@ -26,7 +26,7 @@ type Lang = "en";
 const t = {
   en: {
     // Landing
-    tagline: "Powered by Binti",
+    tagline: "NYS Office of Benefits",
     title: "Every child deserves\na loving home.",
     sub: "We're here to make the paperwork the easy part. Upload your documents, confirm what we found, and answer the rest in your own words — at your own pace.",
     start: "Start my application",
@@ -143,7 +143,7 @@ const t = {
 
 // ── Session persistence ─────────────────────────────────────────────────────
 
-const SESSION_KEY = "binti_adoption_session";
+const SESSION_KEY = "nys_benefits_adoption_session";
 
 interface SessionData {
   step: Step;
@@ -241,8 +241,8 @@ function TopBar({ step, onHome }: { step: Step; onHome: () => void }) {
     <header className="sticky top-0 z-30 border-b border-border bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
         <button onClick={onHome} className="flex items-center gap-2 text-left">
-          <span className="font-serif text-xl font-bold tracking-tight text-[#00285f]">binti</span>
-          <span className="hidden text-xs text-muted-foreground sm:inline">· Adoption Services</span>
+          <span className="text-sm font-bold tracking-tight text-[#00285f] uppercase">NYS</span>
+          <span className="hidden text-xs font-semibold text-[#00285f] sm:inline">Office of Benefits</span>
         </button>
         {step !== "landing" && step !== "confirm" && (
           <div className="hidden flex-1 px-8 md:block">
@@ -281,7 +281,7 @@ function Landing({ onStart }: { onStart: () => void }) {
     <section className="pt-8 md:pt-16">
       <div className="grid items-center gap-12 md:grid-cols-[1.15fr_1fr]">
         <div>
-          {/* Tagline pill — navy/blue gradient matching binti.com hero */}
+          {/* Tagline pill — navy/blue gradient */}
           <div className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-1.5 text-xs font-semibold text-[#00285f]">
             {c.tagline}
           </div>
@@ -1654,7 +1654,7 @@ function Footer({ lang }: { lang: Lang }) {
     <footer className="bg-[#00285f]">
       <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-5 py-6 text-sm text-white/70 md:flex-row md:items-center">
         <div className="font-semibold text-white">
-          binti <span className="font-normal text-white/60">· © {new Date().getFullYear()} · {lang === "en" ? "Adoption Services" : "Servicios de Adopción"}</span>
+          NYS Office of Benefits <span className="font-normal text-white/60">· © {new Date().getFullYear()} · {lang === "en" ? "Adoption Benefits" : "Beneficios de Adopción"}</span>
         </div>
         <div className="flex gap-5">
           <a className="hover:text-white">{lang === "en" ? "Privacy" : "Privacidad"}</a>
